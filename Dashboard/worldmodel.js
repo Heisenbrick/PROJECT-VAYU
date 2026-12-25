@@ -253,7 +253,9 @@ const WorldModel = (function() {
     }
 
     // --- 4. Update & Render Obstacles ---
-    obstacles.forEach(obs => {
+    const labelBoxes = [];
+    const sortedObstacles = obstacles.slice().sort((a, b) => a.z - b.z);
+    sortedObstacles.forEach(obs => {
       obs.z -= step;
       // Reset obstacle to far horizon
       if (obs.z < -40) {
@@ -313,13 +315,32 @@ const WorldModel = (function() {
           ctx.stroke();
         }
 
-        // Draw tag text label above obstacle
-        if (obs.z < 200) {
-          ctx.fillStyle = isDangerous ? '#ef4444' : '#f59e0b';
+        // Draw tag text label above obstacle with collision avoidance
+        if (obs.z > 5 && obs.z < 200) {
           ctx.font = '8px "JetBrains Mono"';
-          ctx.fillText(obs.label, topPoints[0].x - 10, topPoints[0].y - 6);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-          ctx.fillText(`DIST: ${Math.round(obs.z)}m | AZ: ${Math.round(obs.x)}m`, topPoints[0].x - 10, topPoints[0].y - 15);
+          const metaText = `DIST: ${Math.round(obs.z)}m | AZ: ${Math.round(obs.x)}m`;
+          const boxW = Math.max(ctx.measureText(obs.label).width, ctx.measureText(metaText).width) + 6;
+          const boxH = 22;
+          let lx = Math.max(6, Math.min(w - boxW - 6, topPoints[0].x - 10));
+          let ly = Math.max(boxH + 4, Math.min(h - 46, topPoints[0].y - 6));
+
+          let attempts = 0;
+          while (attempts < 6 && labelBoxes.some(b =>
+            lx < b.x + b.w + 4 && lx + boxW + 4 > b.x &&
+            ly - boxH < b.y + 3 && ly + 3 > b.y - b.h
+          )) {
+            ly -= (boxH + 4);
+            attempts++;
+          }
+          if (ly >= 26) {
+            labelBoxes.push({ x: lx, y: ly, w: boxW, h: boxH });
+            ctx.fillStyle = 'rgba(8, 10, 13, 0.78)';
+            ctx.fillRect(lx - 3, ly - boxH + 4, boxW, boxH);
+            ctx.fillStyle = isDangerous ? '#ef4444' : '#f59e0b';
+            ctx.fillText(obs.label, lx, ly);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.fillText(metaText, lx, ly - 9);
+          }
         }
       }
     });
@@ -334,7 +355,7 @@ const WorldModel = (function() {
     ctx.fillText(`OBSTACLES DETECTED: ${obstacles.filter(o => o.z > 0 && o.z < 300).length}`, w - 150, h - 13);
 
     // Top-left status
-    ctx.fillStyle = isNormal ? 'var(--status-nominal)' : 'var(--status-critical)';
+    ctx.fillStyle = isNormal ? '#10b981' : '#ef4444';
     ctx.fillRect(10, 10, 5, 5);
     ctx.fillStyle = '#64748b';
     ctx.fillText("COLLISION INTERCEPT MATRIX", 20, 15);

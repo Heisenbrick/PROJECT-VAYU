@@ -33,7 +33,7 @@
   // Mission-context constants standing in for settings this dashboard
   // doesn't expose as live telemetry (matches the static values already
   // shown in the HTML/CSS mock, so nothing here contradicts the UI).
-  var PAYLOAD_MASS_KG = 1200;          // matches "CARGO BAY" panel's 1,200 kg
+  var PAYLOAD_MASS_KG = 64;            // matches "CARGO BAY" panel's 64 kg / 80 Max envelope
   var BATTERY_VOLTAGE_NOMINAL = 82.4;  // matches "POWER MATRIX" panel's 82.4V tag
   var CRUISE_SPEED_KMH = 48.2 * 1.852; // dashboard's baseline cruise speed (kts -> km/h)
   var CRUISE_ALT_M = 328 * 0.3048;     // dashboard's baseline cruise altitude (ft -> m)

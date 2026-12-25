@@ -89,7 +89,8 @@
     .cell-block { padding: 4px; text-align: center; font-size: 10px; border-radius: 2px; border: 1px solid transparent; font-family: 'JetBrains Mono', monospace; }
 
     /* Leaflet overrides */
-    .leaflet-container { background: transparent !important; font-family: 'Space Grotesk', sans-serif !important; }
+    .leaflet-container { background: #0c0f13 !important; font-family: 'Space Grotesk', sans-serif !important; }
+    .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(0.82) contrast(0.95) saturate(0.45); }
     .leaflet-bar { border: 1px solid rgba(255,255,255,0.1) !important; box-shadow: none !important; }
     .leaflet-bar a { background-color: rgba(10,17,40,0.8) !important; color: #F8FAFC !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
     .leaflet-bar a:hover { background-color: rgba(0,229,255,0.2) !important; color: #00E5FF !important; }
@@ -224,7 +225,7 @@
     <main class="dashboard-grid flex-1 grid grid-cols-1 lg:grid-cols-[340px_1fr_340px] xl:grid-cols-[380px_1fr_380px] gap-3 p-3 overflow-hidden bg-deepBlue">
       
       <!-- LEFT COLUMN -->
-      <section class="grid-column col-left flex flex-col gap-3 h-full overflow-hidden">
+      <section class="grid-column col-left flex flex-col gap-3 h-full min-h-0 overflow-y-auto pr-0.5">
         
         <!-- Mission Info Panel -->
         <div class="panel telemetry-card glass-panel rounded-lg flex flex-col shrink-0 transition-all duration-200" id="panel-mission-state">
@@ -411,7 +412,7 @@
         </div>
 
         <!-- Lower Center Split -->
-        <div class="center-bottom-split grid grid-cols-2 gap-3 h-64 shrink-0">
+        <div class="center-bottom-split grid grid-cols-2 gap-3 h-56 shrink-0 min-h-0">
           
           <!-- World Model -->
           <div class="panel lidar-card glass-panel rounded-lg flex flex-col overflow-hidden transition-all duration-200" id="panel-world-model">
@@ -441,13 +442,13 @@
               </div>
               <span class="terminal-status font-mono text-[8px] text-techGreen tracking-widest whitespace-nowrap">ONLINE / SECURE</span>
             </div>
-            <div class="panel-body console-body p-0 flex flex-col flex-1 bg-[#07090c]">
-              <div class="console-log-output flex-1 p-2 overflow-y-auto" id="console-logs">
+            <div class="panel-body console-body p-0 flex flex-col flex-1 min-h-0 overflow-hidden bg-[#07090c]">
+              <div class="console-log-output flex-1 min-h-0 p-2 overflow-y-auto" id="console-logs">
                 <div class="log-line system-line">[19:08:12] INITIALIZING ARES-V2 FLIGHT SUBSYSTEMS...</div>
                 <div class="log-line success-line">[19:08:14] RTK POSITION FIXED: 37.7749° N, 122.4194° W</div>
                 <div class="log-line system-line">[19:08:15] ENABLING COLLISION AVOIDANCE MATRIX V4</div>
                 <div class="log-line info-line">[19:08:18] SECURE LINK ESTABLISHED VIA STARLINK SECTOR 18</div>
-                <div class="log-line success-line">[19:08:20] PAYLOAD STATUS: 1200kg SECURED - HYDRAULIC PRESSURE NOMINAL</div>
+                <div class="log-line success-line">[19:08:20] PAYLOAD STATUS: 64kg SECURED - HYDRAULIC PRESSURE NOMINAL</div>
                 <div class="log-line system-line">[19:08:22] FLIGHT STATE CHANGED: RUNWAY_TAKEOFF</div>
                 <div class="log-line success-line">[19:08:35] DEPARTED BASE ALPHA. CLIMBING TO WAYPOINT 1</div>
                 <div class="log-line info-line">[19:12:00] AUTOPILOT REACHED WP1 (350ft). ROTOR DYNAMICS NOMINAL.</div>
@@ -464,10 +465,10 @@
       </section>
 
       <!-- RIGHT COLUMN -->
-      <section class="grid-column col-right flex flex-col gap-3 h-full overflow-hidden">
+      <section class="grid-column col-right flex flex-col gap-3 h-full min-h-0 overflow-y-auto pr-0.5">
         
         <!-- 3D Drone -->
-        <div class="panel drone-3d-card glass-panel rounded-lg flex flex-col h-64 shrink-0 transition-all duration-200" id="panel-drone-3d">
+        <div class="panel drone-3d-card glass-panel rounded-lg flex flex-col h-52 shrink-0 transition-all duration-200" id="panel-drone-3d">
           <div class="panel-header h-9 bg-white/5 border-b border-white/10 px-3 flex justify-between items-center relative z-10">
             <div class="panel-title-group flex items-center gap-2">
               <i data-lucide="box" class="panel-icon w-3.5 h-3.5 text-slate-400"></i>
@@ -549,7 +550,7 @@
             <div class="cargo-grid grid grid-cols-2 gap-2">
               <div class="cargo-item bg-white/5 border border-white/10 p-2 rounded flex flex-col">
                 <span class="lbl text-[8px] text-slate-400 uppercase tracking-wider mb-1">PAYLOAD WEIGHT</span>
-                <span class="val font-mono text-xs font-bold text-white">1,200 kg <span class="unit text-[9px] font-normal text-slate-400">/ 1,500 Max</span></span>
+                <span class="val font-mono text-xs font-bold text-white">64 kg <span class="unit text-[9px] font-normal text-slate-400">/ 80 Max</span></span>
               </div>
               <div class="cargo-item bg-white/5 border border-white/10 p-2 rounded flex flex-col">
                 <span class="lbl text-[8px] text-slate-400 uppercase tracking-wider mb-1">CLAMPING FORCES</span>
@@ -575,7 +576,7 @@
         </div>
 
         <!-- Decision History -->
-        <div class="panel telemetry-card glass-panel rounded-lg flex flex-col flex-1 min-h-0 transition-all duration-200" id="panel-decision-history">
+        <div class="panel telemetry-card glass-panel rounded-lg flex flex-col flex-1 min-h-[140px] transition-all duration-200" id="panel-decision-history">
           <div class="panel-header h-9 bg-white/5 border-b border-white/10 px-3 flex justify-between items-center relative z-10">
             <div class="panel-title-group flex items-center gap-2">
               <i data-lucide="history" class="panel-icon w-3.5 h-3.5 text-slate-400"></i>
